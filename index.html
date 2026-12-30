@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage-lavender">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7d947e" id="metaThemeColor">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>ShivaGitham · Personal Evolution</title>
+<style>
+:root, [data-theme="sage-lavender"]{
+  --bg:#f6f5f0;--card:#ffffff;--ink:#2d312e;--muted:#6d726f;
+  --accent:#7d947e;--accent-dark:#637a65;--soft:#ebe7f3;
+  --line:#e6e3dc;--green:#6f9075;--cream:#fbfaf6;--user-msg:#e9e3f5;
+  --warn-bg:#fdf6e7;--warn-ink:#876122;--rose:#f4e9ef;--rose-ink:#764d64;
+  --blue-bg:#eaf1f7;--blue-ink:#3a5e80;
+  --header-grad:linear-gradient(135deg,#e4ece4,#efe8f6 60%,#f8f2ec);
+}
+[data-theme="lavender"]{
+  --bg:#f7f4fb;--card:#fff;--ink:#302b3b;--muted:#777184;
+  --accent:#8066a8;--accent-dark:#684f91;--soft:#eee8f6;
+  --line:#e9e3ef;--green:#668a77;--cream:#fcfaf7;--user-msg:#e9e0f6;
+  --warn-bg:#fff7e8;--warn-ink:#8a6220;--rose:#f5e6ef;--rose-ink:#7c4d69;
+  --blue-bg:#eaf2fa;--blue-ink:#355d87;
+  --header-grad:linear-gradient(135deg,#e8def4,#f7eaf0);
+}
+[data-theme="sage"]{
+  --bg:#f3f6f2;--card:#ffffff;--ink:#263029;--muted:#627067;
+  --accent:#5f8066;--accent-dark:#49664f;--soft:#e3ece4;
+  --line:#dde5de;--green:#567a5e;--cream:#f8faf7;--user-msg:#dfeae1;
+  --warn-bg:#fdf6e7;--warn-ink:#876122;--rose:#f0eae6;--rose-ink:#6f5449;
+  --blue-bg:#e8f1f5;--blue-ink:#365c6e;
+  --header-grad:linear-gradient(135deg,#dce8dd,#f1f5ef);
+}
+[data-theme="peach"]{
+  --bg:#fcf6f2;--card:#ffffff;--ink:#3a2f2b;--muted:#7d6d66;
+  --accent:#c4846c;--accent-dark:#a86c56;--soft:#f6e7e0;
+  --line:#efe3dc;--green:#719178;--cream:#fefaf7;--user-msg:#f5e2d8;
+  --warn-bg:#fdf4e3;--warn-ink:#8a6220;--rose:#f7e5ea;--rose-ink:#804b5b;
+  --blue-bg:#ebf1f6;--blue-ink:#3d5d7a;
+  --header-grad:linear-gradient(135deg,#f8e4d8,#f9edf0);
+}
+[data-theme="midnight"]{
+  --bg:#1c1926;--card:#262235;--ink:#eeeaf7;--muted:#a8a0bd;
+  --accent:#9b86c7;--accent-dark:#836db5;--soft:#332d45;
+  --line:#39324d;--green:#78a387;--cream:#201c2c;--user-msg:#3b3254;
+  --warn-bg:#382e1e;--warn-ink:#e6c07b;--rose:#3a2736;--rose-ink:#e0a8c5;
+  --blue-bg:#223042;--blue-ink:#9ec0e6;
+  --header-grad:linear-gradient(135deg,#2a243d,#242c30);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+header{padding:22px 18px 18px;background:var(--header-grad);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(26px,5vw,36px);margin:3px 0;letter-spacing:-.04em}
+header p{margin:0;color:var(--muted);font-size:14px}
+.theme-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.theme-dot{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.theme-dot.active{border-color:var(--accent);background:var(--accent);color:#fff}
+
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1050px;margin:auto;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--soft);color:var(--ink);font-weight:650;cursor:pointer;font-size:14px;transition:background .15s}
+button:active,.btn:active{transform:scale(0.98)}
+nav button{white-space:nowrap;flex-shrink:0}
+nav button.active,.primary{background:var(--accent);color:#fff}
+.primary:hover{background:var(--accent-dark)}
+
+main{max-width:1050px;margin:auto;padding:6px 16px 44px}
+.panel{display:none}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 5px 18px rgba(0,0,0,0.035)}
+.card h2{font-size:18px;margin:0 0 5px}
+.muted{color:var(--muted);font-size:13px}
+.big{font-size:28px;font-weight:750;letter-spacing:-.03em}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);color:var(--ink);font:inherit;margin:5px 0 10px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:13px;font-weight:650;color:var(--ink);opacity:.85}
+form{margin-top:12px}
+
+.item{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.item input[type=checkbox]{width:18px;height:18px;margin:3px 0;flex-shrink:0}
+.grow{flex:1;min-width:0}
+.tag{font-size:11px;background:var(--soft);padding:3px 9px;border-radius:99px;color:var(--ink);font-weight:600}
+.progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:9px 0}
+.progress span{display:block;height:100%;background:var(--green);transition:width .25s ease}
+.quote{font:18px/1.45 Georgia,serif;color:var(--accent-dark)}
+[data-theme="midnight"] .quote{color:#c9b8ea}
+.empty{padding:14px 0;color:var(--muted);font-size:13px}
+.small{font-size:12px}
+.file{padding:9px 0;border-top:1px solid var(--line)}
+.notice{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--ink);margin:10px 0}
+
+.subtabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 10px;align-items:center}
+.subtab{background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:7px 13px;border-radius:99px;font-size:13px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.subtab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.subtab .tab-x{font-size:13px;line-height:1;opacity:.7;padding:0 3px;border-radius:50%;cursor:pointer}
+.subtab .tab-x:hover{opacity:1;background:rgba(0,0,0,.15)}
+.add-track-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px;border:1px dashed var(--line);border-radius:14px;background:var(--cream)}
+.add-track-box input{margin:0;flex:1;min-width:180px}
+.mind-section,.career-section,.wellness-section{display:none}
+.mind-section.active,.career-section.active,.wellness-section.active{display:block}
+.entry-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:var(--cream)}
+.entry-card p{margin:4px 0;font-size:13px}
+
+.status-btn{font-size:11px;padding:5px 10px;border-radius:99px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.status-not{background:var(--soft);color:var(--ink)}
+.status-prog{background:var(--warn-bg);color:var(--warn-ink)}
+.status-blue{background:var(--blue-bg);color:var(--blue-ink)}
+.status-done{background:#e6f2eb;color:#2f5e44}
+[data-theme="midnight"] .status-done{background:#23382c;color:#9cd4b2}
+
+.habit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin:12px 0}
+.habit-wrap{position:relative;display:flex}
+.habit-btn{border:1px solid var(--line);background:var(--cream);border-radius:13px;padding:12px 30px 12px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--ink);width:100%}
+.habit-btn.done{background:#e6f2eb;border-color:#b8d9c6;color:#2f5942}
+[data-theme="midnight"] .habit-btn.done{background:#23382c;border-color:#3a5c47;color:#a8dfc0}
+.habit-btn .h-title{font-weight:700;font-size:13px}
+.habit-btn .h-sub{font-size:11px;color:var(--muted)}
+.habit-del{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;padding:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}
+.habit-del:hover{background:rgba(0,0,0,.1);color:var(--ink)}
+
+.reflection-box,.celebration-banner{background:var(--header-grad);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.celebration-banner h3{margin:0 0 4px;font-size:16px}
+.dept-pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.dept-pill{background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:650;cursor:pointer}
+.dept-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.goal-card,.subj-card{border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:12px;background:var(--cream)}
+.milestone-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px}
+.milestone-row input[type=checkbox]{width:16px;height:16px;margin:0;flex-shrink:0}
+.reward-box{background:var(--rose);color:var(--rose-ink);border-radius:10px;padding:8px 11px;font-size:12px;margin-top:8px;font-weight:600}
+.mod-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+
+.settings-toggle{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--ink);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:650}
+.settings-box{display:none;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.settings-box.open{display:block}
+.mood-chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
+.chip{background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:650;cursor:pointer}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.quick-prompts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.quick-btn{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer}
+.chat-window{background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:14px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:11px 14px;border-radius:15px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--user-msg);color:var(--ink);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+.msg.safety{align-self:stretch;max-width:100%;background:var(--rose);color:var(--rose-ink);border:1px solid var(--rose-ink)}
+.msg.system{align-self:center;background:var(--soft);color:var(--muted);font-size:12px;max-width:95%;text-align:center}
+.msg-meta{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}
+.chat-input-row{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
+.chat-input-row textarea{margin:0;min-height:48px;max-height:120px;flex:1}
+.chat-input-row button{height:48px;padding:0 18px;flex-shrink:0}
+.privacy-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#2f5e44;background:#e6f2eb;padding:4px 10px;border-radius:99px}
+[data-theme="midnight"] .privacy-pill{background:#23382c;color:#9cd4b2}
+.privacy-pill.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.backup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.pin-overlay{position:fixed;inset:0;background:var(--bg);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+.pin-overlay.open{display:flex}
+.pin-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.pin-input{text-align:center;font-size:24px;letter-spacing:.35em;font-weight:700;max-width:190px;margin:14px auto}
+
+@media(max-width:680px){
+  .grid{grid-template-columns:1fr}
+  .card{padding:15px}
+  .chat-window{height:52vh;min-height:280px}
+  .msg{max-width:92%}
+  header{padding:18px 16px 14px}
+}
+</style>
+</head>
+<body>
+
+<div id="pinOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="pin-card">
+    <div class="eyebrow">ShivaGitham · Private Lock</div>
+    <h2 id="pinTitle" style="margin:6px 0 4px">Enter 4-Digit PIN</h2>
+    <p class="muted small">Stored locally in this browser only.</p>
+    <input id="pinUnlockInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <button type="button" class="primary" id="pinUnlockBtn" style="width:100%">Unlock App</button>
+    <p id="pinError" class="small" style="color:var(--rose-ink);margin:10px 0 0"></p>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">A gentle space to grow · Version 10 · Privacy-First Offline Edition</div>
+    <h1>ShivaGitham ✦</h1>
+    <p>Calm, private, and yours — academics, career, vision board, mind tracker, health &amp; spirit, and AI Companion.</p>
+    <div class="theme-bar" id="themeBar" aria-label="Display color themes">
+      <button type="button" class="theme-dot active" data-set-theme="sage-lavender">🌿 Sage &amp; Lavender</button>
+      <button type="button" class="theme-dot" data-set-theme="lavender">💜 Lavender</button>
+      <button type="button" class="theme-dot" data-set-theme="sage">🍃 Sage Garden</button>
+      <button type="button" class="theme-dot" data-set-theme="peach">🍑 Warm Peach</button>
+      <button type="button" class="theme-dot" data-set-theme="midnight">🌙 Midnight Lavender</button>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="App sections">
+  <button class="active" data-tab="home">Overview</button>
+  <button data-tab="wellness">Health &amp; Spirit</button>
+  <button data-tab="career">Career &amp; YouTube</button>
+  <button data-tab="vision">Vision board</button>
+  <button data-tab="mind">Mind tracker</button>
+  <button data-tab="academics">Academic dashboard</button>
+  <button data-tab="ai">AI Companion</button>
+  <button data-tab="tasks">Tasks &amp; reminders</button>
+  <button data-tab="library">My library</button>
+  <button data-tab="report">Weekly report</button>
+</nav>
+
+<main>
+  <section id="home" class="panel active">
+    <div class="grid">
+      <article class="card">
+        <div class="muted">TODAY</div>
+        <h2 id="today"></h2>
+        <div class="big" id="doneCount">0 / 0</div>
+        <div class="muted">tasks completed</div>
+        <div class="progress"><span id="progressBar" style="width:0"></span></div>
+        <p class="muted">Small steps count. A difficult day is not a failed day.</p>
+      </article>
+      <article class="card">
+        <div class="muted">A GENTLE REMINDER</div>
+        <h2>Focus on the next action</h2>
+        <p class="quote" id="homeQuote">“You have the right to work, but not to be attached to the results.”</p>
+        <p class="muted">A Bhagavad Gita-inspired reflection: give your attention to the action you can take now.</p>
+      </article>
+      <article class="card">
+        <h2>Academic progress</h2>
+        <div class="big" id="homeAcadCount">0 / 0</div>
+        <div class="muted">syllabus modules revised</div>
+        <div class="progress"><span id="homeAcadBar" style="width:0"></span></div>
+        <div id="homeAcadList" class="empty">Add your actual subjects in the Academic dashboard tab.</div>
+      </article>
+      <article class="card">
+        <h2>Daily habits &amp; Career</h2>
+        <div class="big" id="homeHabitCount">0 / 0 habits</div>
+        <div class="muted" id="homeCareerCount">0 skills · 0 videos</div>
+        <div class="progress"><span id="homeGoalsBar" style="width:0"></span></div>
+        <div id="homeTasks" class="empty">Add a small next step in Tasks.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="wellness" class="panel">
+    <article class="card">
+      <h2>Health, Habits &amp; Spiritual Space</h2>
+      <p class="muted">Gentle daily care and quiet reflection — no pressure for perfect streaks.</p>
+      <div class="subtabs">
+        <button type="button" class="subtab active" data-wsub="habits">Daily Health &amp; Habits</button>
+        <button type="button" class="subtab" data-wsub="spiritual">Spiritual Reflection</button>
+      </div>
+      <div id="wsub-habits" class="wellness-section active">
+        <div class="row between">
+          <div class="small muted">Tap any habit below to mark it done for <strong id="habitDateLabel">today</strong>. Tap × to remove any habit.</div>
+          <span class="tag" id="habitDoneTag">0 done</span>
+        </div>
+        <div class="habit-grid" id="habitGrid"></div>
+        <form id="habitForm" class="row" style="margin-top:8px">
+          <input id="habitName" required maxlength="60" placeholder="Add a custom habit (e.g. Evening walk, 8 glasses water)" style="flex:1;min-width:200px;margin:0">
+          <button type="submit" class="primary" style="flex-shrink:0">+ Add habit</button>
+        </form>
+      </div>
+      <div id="wsub-spiritual" class="wellness-section">
+        <div class="reflection-box">
+          <div class="eyebrow">Bhagavad Gita &amp; Shiva-inspired reflection</div>
+          <p class="quote" id="spiritQuote" style="margin:8px 0"></p>
+          <p class="muted small" id="spiritSource" style="margin:0 0 10px"></p>
+          <button type="button" class="small" id="newQuoteBtn">Show another reflection</button>
+        </div>
+        <form id="spiritForm">
+          <label for="spiritNote">Your quiet reflection or gratitude note</label>
+          <textarea id="spiritNote" required placeholder="What am I letting go of today? What brought me a moment of calm or gratitude?"></textarea>
+          <button type="submit" class="primary">Save reflection</button>
+        </form>
+        <div id="spiritHistory"></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="career" class="panel">
+    <article class="card">
+      <h2>Career &amp; YouTube Tracker</h2>
+      <p class="muted">Track your skills, YouTube channel, or add any custom tracker for future goals. Tap × on any tracker to remove or hide it.</p>
+      <div class="subtabs" id="careerSubtabs"></div>
+      <form id="addCareerTrackForm" class="add-track-box">
+        <input id="newTrackName" maxlength="50" placeholder="Add future goal tracker (e.g. Internships, Hackathons, Freelancing)">
+        <button type="submit" class="primary" style="flex-shrink:0">+ Add Track</button>
+        <button type="button" class="small" id="restoreCareerTabsBtn" style="display:none">Restore defaults</button>
+      </form>
+
+      <div id="csub-skills" class="career-section">
+        <form id="skillForm">
+          <div class="row">
+            <div style="flex:2;min-width:180px">
+              <label for="skillName">Skill or milestone</label>
+              <input id="skillName" required maxlength="120" placeholder="e.g. FastAPI basics, OpenCV project, Linear Algebra">
+            </div>
+            <div style="flex:1;min-width:140px">
+              <label for="skillArea">Track</label>
+              <select id="skillArea"><option>AI / ML</option><option>Python / Backend</option><option>Automation / Agents</option><option>Portfolio Project</option><option>Other</option></select>
+            </div>
+          </div>
+          <label for="skillNotes">Next small step or resource (optional)</label>
+          <input id="skillNotes" maxlength="160" placeholder="e.g. Build one tiny endpoint or watch one tutorial">
+          <button type="submit" class="primary">Add skill milestone</button>
+        </form>
+        <div id="skillList" class="empty">No skills added yet. Add one AI/ML or project milestone above.</div>
+      </div>
+
+      <div id="csub-youtube" class="career-section">
+        <form id="videoForm">
+          <div class="row">
+            <div style="flex:2;min-width:190px">
+              <label for="vidTitle">Video idea / title</label>
+              <input id="vidTitle" required maxlength="140" placeholder="e.g. My first AI storytelling video">
+            </div>
+            <div style="flex:1;min-width:140px">
+              <label for="vidFormat">Format</label>
+              <select id="vidFormat"><option>Short / Reel</option><option>Long-form video</option><option>AI Storytelling</option><option>Study / Tech Vlog</option></select>
+            </div>
+          </div>
+          <label for="vidNotes">Hook, script notes, or visual idea (optional)</label>
+          <textarea id="vidNotes" placeholder="Jot down your opening line, scene idea, or key takeaway..."></textarea>
+          <button type="submit" class="primary">Save video idea</button>
+        </form>
+        <div id="videoList" class="empty">No video ideas yet. Add your first YouTube idea above!</div>
+      </div>
+
+      <div id="customCareerSections"></div>
+    </article>
+  </section>
+
+  <section id="vision" class="panel">
+    <article class="card">
+      <div class="celebration-banner">
+        <h3>✨ Celebration &amp; Gentle Restart Engine</h3>
+        <p class="muted" style="margin:0 0 10px">You never need a perfect streak to deserve kindness or a celebration.</p>
+        <div class="row">
+          <button type="button" class="primary small" data-celeb="good">Good month / small win</button>
+          <button type="button" class="small" data-celeb="yearly">Goal completed</button>
+          <button type="button" class="small" data-celeb="tough">Difficult month / restart</button>
+        </div>
+        <div id="celebrationOutput" class="small" style="margin-top:10px"></div>
+      </div>
+      <h2>Vision board — 7 life departments</h2>
+      <p class="muted">Turn a meaningful goal into gentle milestones. Your worth is never measured by this list.</p>
+      <div class="dept-pills" id="deptFilter">
+        <button type="button" class="dept-pill active" data-dept="All">All (7)</button>
+        <button type="button" class="dept-pill" data-dept="Academic Excellence">01 Academic</button>
+        <button type="button" class="dept-pill" data-dept="Mental & Emotional Wellness">02 Mental</button>
+        <button type="button" class="dept-pill" data-dept="Self-Love & Boundaries">03 Self-Love</button>
+        <button type="button" class="dept-pill" data-dept="Procrastination Management">04 Focus</button>
+        <button type="button" class="dept-pill" data-dept="Career & YouTube">05 Career &amp; YT</button>
+        <button type="button" class="dept-pill" data-dept="Health & Lifestyle">06 Health</button>
+        <button type="button" class="dept-pill" data-dept="Spiritual Growth">07 Spiritual</button>
+      </div>
+      <form id="goalForm">
+        <div class="row">
+          <div style="flex:2;min-width:190px"><label for="goalName">Goal</label><input id="goalName" required maxlength="120" placeholder="e.g. Start my own YouTube channel"></div>
+          <div style="flex:1;min-width:180px"><label for="goalDept">Life department</label><select id="goalDept"><option>Academic Excellence</option><option>Mental &amp; Emotional Wellness</option><option>Self-Love &amp; Boundaries</option><option>Procrastination Management</option><option>Career &amp; YouTube</option><option>Health &amp; Lifestyle</option><option>Spiritual Growth</option></select></div>
+        </div>
+        <label for="goalWhy">Why does it matter to you? (optional)</label>
+        <textarea id="goalWhy" placeholder="A few words about what this means to you..."></textarea>
+        <div class="row">
+          <div style="flex:1;min-width:180px"><label for="goalReward">Personal celebration / reward (optional)</label><input id="goalReward" maxlength="120" placeholder="e.g. Cook a new dish, watch a feel-good movie"></div>
+          <div style="flex:1;min-width:160px"><label for="goalTarget">Target date (optional)</label><input id="goalTarget" type="date"></div>
+        </div>
+        <label for="goalMilestones">Milestones (one per line, optional)</label>
+        <textarea id="goalMilestones" placeholder="Pick channel niche&#10;Write first script&#10;Record first video"></textarea>
+        <button class="primary">Add goal</button>
+      </form>
+      <div id="goalList"></div>
+    </article>
+  </section>
+
+  <section id="mind" class="panel">
+    <article class="card">
+      <h2>Mind tracker</h2>
+      <p class="muted">Understand your thoughts, daydreaming, and feelings without judgment or shame.</p>
+      <div class="subtabs">
+        <button type="button" class="subtab active" data-msub="daydream">Daydreaming log</button>
+        <button type="button" class="subtab" data-msub="overthink">Overthinking journal</button>
+        <button type="button" class="subtab" data-msub="checkin">Quick check-in</button>
+      </div>
+      <div id="msub-daydream" class="mind-section active">
+        <div id="ddPatternSummary" class="notice small">Log a few episodes to gently notice your patterns over time.</div>
+        <form id="daydreamForm">
+          <div class="row">
+            <div style="flex:1;min-width:170px"><label for="ddCategory">Situation when attention drifted</label><select id="ddCategory"><option>During studying</option><option>While listening to music</option><option>While alone</option><option>After a social interaction</option><option>When feeling stressed</option><option>When unoccupied</option></select></div>
+            <div style="flex:1;min-width:150px"><label for="ddInterfered">Did it interrupt your activity?</label><select id="ddInterfered"><option>Slightly</option><option>Yes, a lot</option><option>Not really</option></select></div>
+          </div>
+          <label for="ddActivity">What were you doing?</label><input id="ddActivity" maxlength="140" placeholder="e.g. Reading notes, sitting quietly, walking">
+          <label for="ddFeeling">What were you feeling?</label><input id="ddFeeling" maxlength="120" placeholder="e.g. Tired, restless, hopeful, stressed">
+          <label for="ddReconnect">What helped you reconnect with the present?</label><input id="ddReconnect" maxlength="140" placeholder="e.g. Drinking water, deep breath, 5-minute restart">
+          <button type="submit" class="primary">Save daydreaming log</button>
+        </form>
+        <div id="ddHistory"></div>
+      </div>
+      <div id="msub-overthink" class="mind-section">
+        <form id="overthinkForm">
+          <label for="otSituation">Situation &amp; what actually happened (facts)</label><textarea id="otSituation" required placeholder="e.g. A disagreement happened. Write only the observable facts..."></textarea>
+          <label for="otFeeling">What am I feeling?</label><input id="otFeeling" maxlength="140" placeholder="e.g. Hurt, anxious, embarrassed, frustrated">
+          <label for="otAssuming">What am I assuming? (interpretations that may not be facts)</label><textarea id="otAssuming" placeholder="e.g. They are angry at me forever / It must be entirely my fault..."></textarea>
+          <div class="row">
+            <div style="flex:1;min-width:200px"><label for="otMyPart">What is my responsibility?</label><textarea id="otMyPart" placeholder="My own words or actions..."></textarea></div>
+            <div style="flex:1;min-width:200px"><label for="otOutside">What is outside my control?</label><textarea id="otOutside" placeholder="Other people's reactions or choices..."></textarea></div>
+          </div>
+          <label for="otNext">Next step (communicate, take a break, or move forward)</label><input id="otNext" maxlength="160" placeholder="e.g. Take a calm break tonight and revisit tomorrow">
+          <button type="submit" class="primary">Save reflection</button>
+        </form>
+        <div id="otHistory"></div>
+      </div>
+      <div id="msub-checkin" class="mind-section">
+        <form id="mindForm">
+          <label>How are you feeling?</label><select id="mood"><option>Okay</option><option>Calm</option><option>Happy</option><option>Worried</option><option>Overwhelmed</option><option>Sad</option><option>Not sure</option></select>
+          <label>What was happening when your attention drifted?</label><select id="focus"><option>Studying</option><option>Doing a routine task</option><option>Alone / unoccupied</option><option>After a social interaction</option><option>Feeling stressed</option><option>Not sure</option></select>
+          <label>What might help in the next five minutes?</label><textarea id="nextStep" placeholder="e.g. Take a short break, stretch, or choose one tiny task."></textarea>
+          <button class="primary">Save check-in</button>
+        </form>
+        <div id="mindHistory"></div>
+      </div>
+      <p class="muted small" style="margin-top:14px">This is a reflection tool, not a diagnosis or a substitute for support from a trusted adult or qualified mental health professional.</p>
+    </article>
+  </section>
+
+  <section id="academics" class="panel">
+    <article class="card">
+      <div class="row between">
+        <div><h2>Academic dashboard</h2><p class="muted" style="margin:0">Add only your actual uploaded subjects &amp; modules.</p></div>
+        <span class="tag" id="acadTotalTag">0 subjects</span>
+      </div>
+      <form id="subjectForm">
+        <div class="row">
+          <div style="flex:2;min-width:180px"><label for="subjName">Subject name</label><input id="subjName" required maxlength="100" placeholder="Enter your actual subject name"></div>
+          <div style="flex:1;min-width:120px"><label for="subjCode">Code (optional)</label><input id="subjCode" maxlength="30" placeholder="e.g. Course code"></div>
+          <div style="flex:1;min-width:140px"><label for="subjExam">Exam date (optional)</label><input id="subjExam" type="date"></div>
+        </div>
+        <label for="subjModules">Syllabus modules (one per line — paste from your syllabus)</label>
+        <textarea id="subjModules" placeholder="Module 1: ...&#10;Module 2: ...&#10;Module 3: ..."></textarea>
+        <button type="submit" class="primary">Add subject</button>
+      </form>
+      <div id="subjectList" class="empty">No subjects added yet. Add your real subjects above to begin tracking modules and revisions.</div>
+    </article>
+  </section>
+
+  <section id="ai" class="panel">
+    <article class="card">
+      <div class="row between">
+        <div>
+          <h2>AI Companion</h2>
+          <p class="muted" style="margin:0">Privacy-first mentor · Gita, Shiva Wisdom &amp; Psychology Guide</p>
+        </div>
+        <div class="row">
+          <span class="privacy-pill" id="modePill">🛡 Mode A: Private Offline</span>
+          <span class="privacy-pill" id="incognitoPill" style="display:none">🕶 Incognito ON</span>
+          <button type="button" class="settings-toggle" id="toggleAiSettings">⚙ AI &amp; Privacy Settings</button>
+        </div>
+      </div>
+
+      <div class="settings-box" id="aiSettingsBox">
+        <label for="aiModeSelect">Operating Mode</label>
+        <select id="aiModeSelect">
+          <option value="offline">Mode A — Private Offline Mentor (Default · Zero Network)</option>
+          <option value="local_ml">Mode B — Optional Local AI Model (Status / Fallback to Mode A)</option>
+          <option value="api">Mode C — Optional External Gemini API (OFF by default)</option>
+        </select>
+
+        <div id="localMlInfo" class="notice small" style="display:none">
+          <strong>Mode B — Local AI Status:</strong> No local quantized model file is currently installed in this browser. Because remote model downloads are disabled for privacy, ShivaGitham automatically falls back to <strong>Mode A (Private Offline Mentor)</strong>.
+        </div>
+
+        <div id="apiSettingsGroup" style="display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
+          <div class="notice small" style="background:var(--warn-bg);color:var(--warn-ink)">
+            <strong>Disclosure:</strong> Enabling Mode C sends your chat message to Google's Gemini API using your key. Keys stored in browser localStorage are <strong>not</strong> encrypted against device access. Keep Mode A active for offline privacy.
+          </div>
+          <label for="apiKeyInput">Your Gemini API Key (optional, stored only in this browser)</label>
+          <input id="apiKeyInput" type="password" placeholder="Paste key from aistudio.google.com/apikey" autocomplete="off">
+          <label for="modelSelect">Gemini Model</label>
+          <select id="modelSelect">
+            <option value="gemini-helium">gemini-helium</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          </select>
+          <button type="button" class="small" id="clearApiKeyBtn">Clear API Key Now</button>
+        </div>
+
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+          <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer">
+            <input id="incognitoToggle" type="checkbox" style="width:18px;height:18px;margin:0">
+            <span><strong>Incognito Mode</strong> (do not save messages &amp; block AI Context)</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer">
+            <input id="shareContextToggle" type="checkbox" style="width:18px;height:18px;margin:0">
+            <span>Allow companion to read my local tabs (tasks, syllabus, habits, career)</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer">
+            <input id="saveHistoryToggle" type="checkbox" style="width:18px;height:18px;margin:0" checked>
+            <span>Save conversation history locally on this device</span>
+          </label>
+        </div>
+
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+          <label for="customQuoteInput">Add Your Own Quote / Book Lesson (saved locally for Mode A)</label>
+          <input id="customQuoteInput" maxlength="220" placeholder="e.g. Action dissolves anxiety faster than overthinking.">
+          <input id="customQuoteSource" maxlength="80" placeholder="Book or source (e.g. Bhagavad Gita, Atomic Habits, My Note)">
+          <button type="button" class="small primary" id="addCustomQuoteBtn">+ Save Quote to Offline Mentor</button>
+          <div id="customQuotesList" style="margin-top:8px"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+          <label for="newPinInput">4-Digit Local App PIN Lock (optional)</label>
+          <div class="row">
+            <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4 digits" style="max-width:160px;margin:0">
+            <button type="button" class="small primary" id="savePinBtn">Set / Update PIN</button>
+            <button type="button" class="small" id="removePinBtn">Remove PIN</button>
+          </div>
+          <div id="pinStatus" class="small muted" style="margin-top:4px"></div>
+        </div>
+
+        <div class="row between" style="margin-top:12px">
+          <button type="button" class="primary" id="saveAiSettings">Save settings</button>
+          <div class="row">
+            <button type="button" class="small" id="freshChatBtn">Start Fresh</button>
+            <button type="button" class="small" id="clearChatBtn">Delete History</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="small" style="font-weight:700;opacity:.85">How are you feeling right now?</div>
+        <div class="mood-chips" id="moodChips">
+          <button type="button" class="chip active" data-mood="Calm / Balanced">Calm / Balanced</button>
+          <button type="button" class="chip" data-mood="Overwhelmed">Overwhelmed</button>
+          <button type="button" class="chip" data-mood="Anxious / Overthinking">Anxious / Overthinking</button>
+          <button type="button" class="chip" data-mood="Feeling low">Feeling low</button>
+          <button type="button" class="chip" data-mood="Distracted / Daydreaming">Distracted / Daydreaming</button>
+          <button type="button" class="chip" data-mood="Productive">Productive</button>
+          <button type="button" class="chip" data-mood="After a disagreement">After a disagreement</button>
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button type="button" class="quick-btn" id="reset60Btn" style="background:var(--header-grad)">✦ Right Now — 60-Second Reset</button>
+        <button type="button" class="quick-btn" data-prompt="I keep delaying my assignments and cannot start studying.">Procrastination help</button>
+        <button type="button" class="quick-btn" data-prompt="I keep overthinking my future and imagining the worst.">Overthinking check</button>
+        <button type="button" class="quick-btn" data-prompt="I don't know how to say no without feeling guilty.">Boundaries / saying no</button>
+        <button type="button" class="quick-btn" data-prompt="I am confused about my career and which skills to learn.">Career discovery</button>
+      </div>
+
+      <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+      <form id="chatForm" class="chat-input-row">
+        <textarea id="chatInput" placeholder="Write what's on your mind..." rows="1"></textarea>
+        <button type="submit" class="primary" id="sendChatBtn">Send</button>
+      </form>
+      <p class="small muted" style="margin:8px 0 0">Mode A is a rule-based offline mentor (not a generative AI or therapist). For urgent distress in India, call <strong>Tele-MANAS 14416</strong> or emergency <strong>112</strong>.</p>
+    </article>
+  </section>
+
+  <section id="tasks" class="panel">
+    <article class="card">
+      <h2>Tasks &amp; reminders</h2>
+      <p class="muted">Choose a small action and, if useful, set a reminder. Browser reminders work while this app is open.</p>
+      <form id="taskForm">
+        <label>Task</label><input id="taskName" required maxlength="120" placeholder="e.g. Revise one topic from my syllabus">
+        <div class="row">
+          <div style="flex:1;min-width:140px"><label>Due date</label><input id="taskDate" type="date"></div>
+          <div style="flex:1;min-width:140px"><label>Reminder time</label><input id="taskTime" type="time"></div>
+        </div>
+        <label>Area</label><select id="taskArea"><option>Study</option><option>Career</option><option>Health</option><option>Personal</option><option>Other</option></select>
+        <button class="primary">Add task</button>
+      </form>
+      <div id="taskList"></div>
+    </article>
+  </section>
+
+  <section id="library" class="panel">
+    <article class="card">
+      <h2>My personal library</h2>
+      <p class="muted">Files are saved in this browser on this device using local storage. They are not uploaded to a cloud service.</p>
+      <label>Select study materials or personal files</label>
+      <input id="files" type="file" multiple>
+      <div id="fileList" class="empty">No files saved yet.</div>
+      <div class="notice">Keep private or sensitive documents on a device you trust. Browser storage can be cleared by device settings; keep a separate backup of important materials.</div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <h2>Backup &amp; Restore your data</h2>
+      <p class="muted">Export all your tasks, goals, subjects, habits, mind logs, career skills, custom trackers, and reflections as a single JSON backup file (your Gemini API key and PIN are <strong>excluded</strong> for safety).</p>
+      <div class="backup-row">
+        <button type="button" class="primary" id="exportBackupBtn">⬇ Export JSON Backup</button>
+        <label class="btn" style="display:inline-block;margin:0;cursor:pointer">
+          ⬆ Restore from Backup
+          <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none">
+        </label>
+      </div>
+      <div id="backupStatus" class="small muted" style="margin-top:8px"></div>
+    </article>
+  </section>
+
+  <section id="report" class="panel">
+    <article class="card">
+      <h2>Your weekly snapshot</h2>
+      <p class="muted">A simple summary of the last seven days. It describes activity, not your value or ability.</p>
+      <div id="weeklyReport"></div>
+    </article>
+  </section>
+</main>
+
+<footer class="wrap muted small" style="padding:0 16px 28px">
+  ShivaGitham · Version 10 (Privacy-First Offline Edition) · Progress is about learning, not proving your worth.
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayKey=()=>new Date().toISOString().slice(0,10);
+
+const themeColors={'sage-lavender':'#7d947e','lavender':'#8066a8','sage':'#5f8066','peach':'#c4846c','midnight':'#1c1926'};
+function applyTheme(t){
+  const chosen=themeColors[t]?t:'sage-lavender';
+  document.documentElement.setAttribute('data-theme',chosen);
+  localStorage.setItem('pe9_theme',chosen);
+  const meta=$('#metaThemeColor');if(meta)meta.setAttribute('content',themeColors[chosen]);
+  document.querySelectorAll('[data-set-theme]').forEach(btn=>btn.classList.toggle('active',btn.dataset.setTheme===chosen));
+}
+document.querySelectorAll('[data-set-theme]').forEach(btn=>btn.onclick=()=>applyTheme(btn.dataset.setTheme));
+applyTheme(localStorage.getItem('pe9_theme')||'sage-lavender');
+
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
+// Optional 4-digit local PIN lock
+function initPinLock(){
+  const savedPin=localStorage.getItem('pe10_pin');
+  const overlay=$('#pinOverlay');
+  if(savedPin){
+    overlay.classList.add('open');
+    $('#pinStatus').textContent='PIN lock is currently ON.';
+  }else{
+    $('#pinStatus').textContent='PIN lock is currently OFF.';
+  }
+}
+$('#pinUnlockBtn').onclick=()=>{
+  const entered=$('#pinUnlockInput').value.trim();
+  const savedPin=localStorage.getItem('pe10_pin');
+  if(entered===savedPin){
+    $('#pinOverlay').classList.remove('open');
+    $('#pinUnlockInput').value='';
+    $('#pinError').textContent='';
+  }else{
+    $('#pinError').textContent='Incorrect 4-digit PIN. Please try again.';
+  }
+};
+$('#pinUnlockInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinUnlockBtn').click()});
+$('#savePinBtn').onclick=()=>{
+  const p=$('#newPinInput').value.trim();
+  if(!/^\d{4}$/.test(p)){$('#pinStatus').textContent='Please enter exactly 4 digits (0-9).';return}
+  localStorage.setItem('pe10_pin',p);
+  $('#newPinInput').value='';
+  $('#pinStatus').textContent='4-digit PIN saved locally. It will lock on next app open.';
+};
+$('#removePinBtn').onclick=()=>{
+  localStorage.removeItem('pe10_pin');
+  $('#pinStatus').textContent='PIN lock removed.';
+};
+initPinLock();
+
+let tasks=load('pe2_tasks',[]),
+    goals=load('pe2_goals',[]),
+    checkins=load('pe2_checkins',[]),
+    fileMeta=load('pe2_filemeta',[]),
+    subjects=load('pe4_subjects',[]),
+    chatHistory=load('pe3_chat',[]),
+    daydreams=load('pe5_daydreams',[]),
+    overthoughts=load('pe5_overthinking',[]),
+    skills=load('pe7_skills',[]),
+    videos=load('pe7_videos',[]),
+    hiddenCareerTabs=load('pe9_hidden_career',[]),
+    customTrackers=load('pe9_custom_trackers',[]),
+    customQuotes=load('pe10_custom_quotes',[]),
+    habits=load('pe8_habits',[
+      {name:'Drink enough water',doneDate:''},
+      {name:'Evening walk',doneDate:''},
+      {name:'Quiet pause / breath',doneDate:''},
+      {name:'Sleep on time',doneDate:''}
+    ]),
+    spiritLogs=load('pe8_spirit',[]),
+    activeDept='All',
+    activeCareerTab='skills',
+    aiMood='Calm / Balanced';
+
+$('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date());
+$('#habitDateLabel').textContent=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(new Date());
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+  if(b.dataset.tab==='report')renderReport();
+  if(b.dataset.tab==='ai')scrollChatBottom();
+});
+document.querySelectorAll('[data-msub]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-msub]').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.mind-section').forEach(x=>x.classList.toggle('active',x.id==='msub-'+b.dataset.msub));
+});
+document.querySelectorAll('[data-wsub]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-wsub]').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.wellness-section').forEach(x=>x.classList.toggle('active',x.id==='wsub-'+b.dataset.wsub));
+});
+
+const spiritQuotes=[
+  {q:'“You have the right to work, but not to be attached to the results.”',s:'Bhagavad Gita-inspired · Steady action without outcome anxiety'},
+  {q:'“Notice the brief stillness where one breath ends and the next begins.”',s:'Vijnana Bhairava Tantra (Shiva Wisdom) · Grounding awareness'},
+  {q:'“A person is made by their belief. As they believe, so they are.”',s:'Bhagavad Gita-inspired · Self-compassion & steady growth'},
+  {q:'“Let go of yesterday’s heaviness; every breath is a fresh beginning.”',s:'Shiva-inspired reflection · Transformation & gentle restarts'}
+];
+let quoteIdx=0;
+function showQuote(){const item=spiritQuotes[quoteIdx%spiritQuotes.length];$('#spiritQuote').textContent=item.q;$('#spiritSource').textContent=item.s}
+showQuote();
+$('#newQuoteBtn').onclick=()=>{quoteIdx++;showQuote()};
+
+function renderWellness(){
+  const tk=todayKey(), done=habits.filter(h=>h.doneDate===tk).length;
+  $('#habitDoneTag').textContent=`${done} / ${habits.length} today`;
+  $('#homeHabitCount').textContent=`${done} / ${habits.length} habits`;
+  $('#habitGrid').innerHTML=habits.length?habits.map((h,i)=>{const isDone=h.doneDate===tk;return `<div class="habit-wrap"><button type="button" class="habit-btn ${isDone?'done':''}" data-toggle-habit="${i}"><span class="h-title">${isDone?'✓ ':''}${esc(h.name)}</span><span class="h-sub">${isDone?'Done today':'Tap to mark done'}</span></button><button type="button" class="habit-del" data-del-habit="${i}" title="Remove habit" aria-label="Remove ${esc(h.name)}">×</button></div>`}).join(''):'<div class="empty">No habits yet. Add one below!</div>';
+  $('#spiritHistory').innerHTML=spiritLogs.length?'<h3 class="small" style="margin-top:14px">Saved reflections</h3>'+spiritLogs.slice(-6).reverse().map((l,revIdx)=>{const idx=spiritLogs.length-1-revIdx;return `<div class="entry-card"><div class="row between"><span class="muted small">${esc(l.date)}</span><button type="button" class="small" data-del-spirit="${idx}">Remove</button></div><p style="margin-top:5px">${esc(l.text)}</p></div>`}).join(''):'<div class="empty">Your spiritual reflections and gratitude notes will appear here.</div>';
+}
+$('#habitForm').onsubmit=e=>{e.preventDefault();habits.push({name:$('#habitName').value.trim(),doneDate:''});save('pe8_habits',habits);e.target.reset();renderWellness()};
+$('#spiritForm').onsubmit=e=>{e.preventDefault();spiritLogs.push({text:$('#spiritNote').value.trim(),ts:Date.now(),date:new Date().toLocaleString()});save('pe8_spirit',spiritLogs);e.target.reset();renderWellness()};
+
+const skillStatuses=['Learning','Practicing','Confident'], skillClasses=['status-not','status-prog','status-done'];
+const vidStatuses=['Idea','Scripting','Editing','Published'], vidClasses=['status-not','status-prog','status-blue','status-done'];
+const customStatuses=['Idea','In Progress','Done'], customClasses=['status-not','status-prog','status-done'];
+
+function renderCareerTabs(){
+  const tabs=[];
+  if(!hiddenCareerTabs.includes('skills')) tabs.push({id:'skills',label:'AI/ML Skills & Milestones'});
+  if(!hiddenCareerTabs.includes('youtube')) tabs.push({id:'youtube',label:'YouTube Content Pipeline'});
+  customTrackers.forEach(ct=>tabs.push({id:ct.id,label:ct.name,custom:true}));
+  if(tabs.length && !tabs.some(t=>t.id===activeCareerTab)) activeCareerTab=tabs[0].id;
+
+  $('#careerSubtabs').innerHTML=tabs.map(t=>`<button type="button" class="subtab ${t.id===activeCareerTab?'active':''}" data-csub="${esc(t.id)}">${esc(t.label)}<span class="tab-x" data-del-ctab="${esc(t.id)}" title="Remove tracker">×</span></button>`).join('');
+  $('#restoreCareerTabsBtn').style.display=hiddenCareerTabs.length?'inline-block':'none';
+
+  $('#csub-skills').classList.toggle('active',!hiddenCareerTabs.includes('skills') && activeCareerTab==='skills');
+  $('#csub-youtube').classList.toggle('active',!hiddenCareerTabs.includes('youtube') && activeCareerTab==='youtube');
+
+  $('#customCareerSections').innerHTML=customTrackers.map((ct,ci)=>`
+    <div id="csub-${esc(ct.id)}" class="career-section ${activeCareerTab===ct.id?'active':''}">
+      <form class="custom-item-form" data-ct-idx="${ci}">
+        <div class="row">
+          <div style="flex:2;min-width:190px">
+            <label>Idea / milestone in ${esc(ct.name)}</label>
+            <input required maxlength="140" class="ct-title" placeholder="Add an idea or goal...">
+          </div>
+        </div>
+        <label>Notes / next small step (optional)</label>
+        <input maxlength="160" class="ct-notes" placeholder="Optional note...">
+        <button type="submit" class="primary">Add to ${esc(ct.name)}</button>
+      </form>
+      <div class="custom-item-list">
+        ${ct.items&&ct.items.length?ct.items.map((it,ii)=>`
+          <div class="entry-card">
+            <div class="row between">
+              <strong>${esc(it.title)}</strong>
+              <div class="row">
+                <button type="button" class="status-btn ${customClasses[it.status||0]}" data-ct-status="${ci}:${ii}">${customStatuses[it.status||0]}</button>
+                <button type="button" class="small" data-del-ctitem="${ci}:${ii}">Remove</button>
+              </div>
+            </div>
+            ${it.notes?`<p class="muted small" style="margin-top:6px">${esc(it.notes)}</p>`:''}
+          </div>
+        `).join(''):`<div class="empty">No items in ${esc(ct.name)} yet. Add your first idea above!</div>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCareer(){
+  renderCareerTabs();
+  const customCount=customTrackers.reduce((sum,ct)=>sum+(ct.items?ct.items.length:0),0);
+  $('#homeCareerCount').textContent=`${skills.length} ${skills.length===1?'skill':'skills'} · ${videos.length} ${videos.length===1?'video':'videos'}${customCount?` · ${customCount} ideas`:''}`;
+  $('#skillList').innerHTML=skills.length?skills.map((sk,i)=>`<div class="entry-card"><div class="row between"><div><strong>${esc(sk.name)}</strong> <span class="tag">${esc(sk.area)}</span></div><div class="row"><button type="button" class="status-btn ${skillClasses[sk.status||0]}" data-sk-status="${i}">${skillStatuses[sk.status||0]}</button><button type="button" class="small" data-del-sk="${i}">Remove</button></div></div>${sk.notes?`<p class="muted small" style="margin-top:6px">${esc(sk.notes)}</p>`:''}</div>`).join(''):'<div class="empty">No skills added yet. Add one AI/ML or project milestone above.</div>';
+  $('#videoList').innerHTML=videos.length?videos.map((v,i)=>`<div class="entry-card"><div class="row between"><div><strong>${esc(v.title)}</strong> <span class="tag">${esc(v.format)}</span></div><div class="row"><button type="button" class="status-btn ${vidClasses[v.status||0]}" data-vid-status="${i}">${vidStatuses[v.status||0]}</button><button type="button" class="small" data-del-vid="${i}">Remove</button></div></div>${v.notes?`<p class="muted small" style="margin-top:6px">${esc(v.notes)}</p>`:''}</div>`).join(''):'<div class="empty">No video ideas yet. Add your first YouTube idea above!</div>';
+}
+$('#addCareerTrackForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('#newTrackName').value.trim();
+  if(!name)return;
+  const id='ct_'+Date.now();
+  customTrackers.push({id,name,items:[]});
+  save('pe9_custom_trackers',customTrackers);
+  $('#newTrackName').value='';
+  activeCareerTab=id;
+  renderCareer();
+};
+$('#restoreCareerTabsBtn').onclick=()=>{
+  hiddenCareerTabs=[];
+  save('pe9_hidden_career',hiddenCareerTabs);
+  activeCareerTab='skills';
+  renderCareer();
+};
+$('#skillForm').onsubmit=e=>{e.preventDefault();skills.push({name:$('#skillName').value.trim(),area:$('#skillArea').value,notes:$('#skillNotes').value.trim(),status:0,ts:Date.now()});save('pe7_skills',skills);e.target.reset();renderCareer()};
+$('#videoForm').onsubmit=e=>{e.preventDefault();videos.push({title:$('#vidTitle').value.trim(),format:$('#vidFormat').value,notes:$('#vidNotes').value.trim(),status:0,ts:Date.now()});save('pe7_videos',videos);e.target.reset();renderCareer()};
+
+document.addEventListener('submit',e=>{
+  if(e.target.classList.contains('custom-item-form')){
+    e.preventDefault();
+    const ci=+e.target.dataset.ctIdx;
+    const title=e.target.querySelector('.ct-title').value.trim();
+    const notes=e.target.querySelector('.ct-notes').value.trim();
+    if(!customTrackers[ci].items) customTrackers[ci].items=[];
+    customTrackers[ci].items.push({title,notes,status:0,ts:Date.now()});
+    save('pe9_custom_trackers',customTrackers);
+    renderCareer();
+  }
+});
+
+const celebSuggestions={
+  good:['Cook a new dish you have been wanting to try.','Watch a feel-good movie with zero guilt.','Enjoy a relaxing evening walk with your favorite music.','Spend an unhurried hour on a hobby just for fun.'],
+  yearly:['Pick a meaningful personal reward you saved for this goal.','Write a short letter to your future self celebrating how far you came.','Take a full guilt-free rest day to soak in your effort.'],
+  tough:['Pause and reflect without judgment — a tough month is human, not failure.','Pick just ONE tiny, manageable restart task for tomorrow.','Let go of overdue guilt and reorganize unfinished tasks gently.']
+};
+document.querySelectorAll('[data-celeb]').forEach(btn=>btn.onclick=()=>{const list=celebSuggestions[btn.dataset.celeb]||[];$('#celebrationOutput').innerHTML=`<strong>Suggestion:</strong> ${esc(list[Math.floor(Math.random()*list.length)])}`});
+document.querySelectorAll('#deptFilter .dept-pill').forEach(pill=>pill.onclick=()=>{document.querySelectorAll('#deptFilter .dept-pill').forEach(p=>p.classList.remove('active'));pill.classList.add('active');activeDept=pill.dataset.dept;renderGoals()});
+
+function renderGoals(){
+  const reached=goals.filter(g=>g.done).length;
+  $('#homeGoalsBar').style.width=(goals.length?reached/goals.length*100:0)+'%';
+  const filtered=goals.map((g,i)=>({g,i})).filter(x=>activeDept==='All'||(x.g.dept||'Personal')===activeDept);
+  if(!filtered.length){$('#goalList').innerHTML='<div class="empty">No goals in this department yet. Add one above that matters to you.</div>';return}
+  $('#goalList').innerHTML=filtered.map(({g,i})=>{
+    const ms=Array.isArray(g.milestones)?g.milestones:[], pct=g.done?100:(ms.length?Math.round(ms.filter(m=>m.done).length/ms.length*100):0);
+    return `<div class="goal-card"><div class="row between"><div><strong>${esc(g.name)}</strong> ${g.dept?`<span class="tag">${esc(g.dept)}</span>`:''} ${g.target?`<span class="muted small"> · Target ${esc(g.target)}</span>`:''}</div><div class="row"><label class="small" style="display:flex;align-items:center;gap:5px;margin:0;cursor:pointer"><input type="checkbox" data-goal="${i}" ${g.done?'checked':''} style="width:16px;height:16px;margin:0"> Reached</label><button type="button" class="small" data-remove-goal="${i}">Remove</button></div></div>${g.why?`<p class="muted small" style="margin:5px 0">${esc(g.why)}</p>`:''}<div class="progress"><span style="width:${pct}%"></span></div>${ms.length?ms.map((m,mi)=>`<div class="milestone-row"><input type="checkbox" data-ms-g="${i}" data-ms-m="${mi}" ${m.done?'checked':''}><span style="${m.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(m.title)}</span></div>`).join(''):''}${g.reward?`<div class="reward-box">🎉 Celebration: ${esc(g.reward)}</div>`:''}${g.done?`<div class="notice small" style="margin-top:8px">Goal reached! Take a moment to appreciate your effort — you earned a gentle celebration.</div>`:''}</div>`;
+  }).join('');
+}
+
+function render(){
+  let done=tasks.filter(t=>t.done).length;
+  $('#doneCount').textContent=`${done} / ${tasks.length}`;
+  $('#progressBar').style.width=(tasks.length?done/tasks.length*100:0)+'%';
+  $('#taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="item"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><div class="grow"><strong style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.name)}</strong><div class="muted">${esc(t.area)}${t.date?' · Due '+esc(t.date):''}${t.time?' · Reminder '+esc(t.time):''}</div></div><button data-remove-task="${i}" class="small">Remove</button></div>`).join(''):'<div class="empty">No tasks yet. Start with one small step.</div>';
+  let pending=tasks.filter(t=>!t.done).slice(0,4);
+  $('#homeTasks').innerHTML=pending.length?pending.map(t=>`<div class="item"><div class="grow">${esc(t.name)}<div class="muted">${esc(t.area)}</div></div></div>`).join(''):'No open tasks. Take a break or add a new priority.';
+  $('#mindHistory').innerHTML=checkins.length?'<h3 class="small">Recent check-ins</h3>'+checkins.slice(-4).reverse().map(c=>`<div class="item"><div class="grow"><strong>${esc(c.mood)}</strong><div class="muted">${esc(c.focus)} · ${esc(c.date)}</div>${c.next?'<div class="small">'+esc(c.next)+'</div>':''}</div></div>`).join(''):'<div class="empty">Your check-ins will appear here.</div>';
+  $('#fileList').innerHTML=fileMeta.length?fileMeta.map((f,i)=>`<div class="file row between"><span>📎 ${esc(f.name)} <span class="muted">(${esc(f.size)})</span></span><button data-remove-file="${i}" class="small">Remove</button></div>`).join(''):'No files saved yet.';
+  renderGoals();renderAcademics();renderMindLogs();renderCareer();renderWellness();
+}
+
+function renderMindLogs(){
+  if(daydreams.length){
+    const counts={};daydreams.forEach(d=>{counts[d.category]=(counts[d.category]||0)+1});
+    const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    $('#ddPatternSummary').innerHTML=`<strong>Gentle pattern observation:</strong> You logged ${daydreams.length} ${daydreams.length===1?'episode':'episodes'}. Most common situation: <strong>${esc(top[0])}</strong> (${top[1]}×). Noticing a pattern is a sign of awareness, not failure.`;
+    $('#ddHistory').innerHTML='<h3 class="small" style="margin-top:14px">Recent daydreaming logs</h3>'+daydreams.slice(-6).reverse().map((d,revIdx)=>{const idx=daydreams.length-1-revIdx;return `<div class="entry-card"><div class="row between"><strong>${esc(d.category)}</strong><button type="button" class="small" data-del-dd="${idx}">Remove</button></div><div class="muted small">${esc(d.date)} · Interrupted: ${esc(d.interfered)}</div>${d.activity?`<p><strong>Doing:</strong> ${esc(d.activity)}</p>`:''}${d.feeling?`<p><strong>Feeling:</strong> ${esc(d.feeling)}</p>`:''}${d.reconnect?`<p><strong>Reconnected by:</strong> ${esc(d.reconnect)}</p>`:''}</div>`}).join('');
+  }else{$('#ddPatternSummary').textContent='Log a few episodes to gently notice your patterns over time.';$('#ddHistory').innerHTML='<div class="empty">No daydreaming logs yet.</div>'}
+  if(overthoughts.length){
+    $('#otHistory').innerHTML='<h3 class="small" style="margin-top:14px">Saved reflections</h3>'+overthoughts.slice(-5).reverse().map((o,revIdx)=>{const idx=overthoughts.length-1-revIdx;return `<div class="entry-card"><div class="row between"><strong>${esc(o.date)}</strong><button type="button" class="small" data-del-ot="${idx}">Remove</button></div><p><strong>Facts:</strong> ${esc(o.situation)}</p>${o.feeling?`<p><strong>Feeling:</strong> ${esc(o.feeling)}</p>`:''}${o.assuming?`<p><strong>Assuming:</strong> ${esc(o.assuming)}</p>`:''}${o.myPart?`<p><strong>My responsibility:</strong> ${esc(o.myPart)}</p>`:''}${o.outside?`<p><strong>Outside my control:</strong> ${esc(o.outside)}</p>`:''}${o.next?`<p><strong>Next step:</strong> ${esc(o.next)}</p>`:''}</div>`}).join('');
+  }else{$('#otHistory').innerHTML='<div class="empty">No overthinking reflections saved yet.</div>'}
+}
+$('#daydreamForm').onsubmit=e=>{e.preventDefault();daydreams.push({category:$('#ddCategory').value,interfered:$('#ddInterfered').value,activity:$('#ddActivity').value.trim(),feeling:$('#ddFeeling').value.trim(),reconnect:$('#ddReconnect').value.trim(),ts:Date.now(),date:new Date().toLocaleString()});save('pe5_daydreams',daydreams);e.target.reset();renderMindLogs()};
+$('#overthinkForm').onsubmit=e=>{e.preventDefault();overthoughts.push({situation:$('#otSituation').value.trim(),feeling:$('#otFeeling').value.trim(),assuming:$('#otAssuming').value.trim(),myPart:$('#otMyPart').value.trim(),outside:$('#otOutside').value.trim(),next:$('#otNext').value.trim(),ts:Date.now(),date:new Date().toLocaleString()});save('pe5_overthinking',overthoughts);e.target.reset();renderMindLogs()};
+
+function renderAcademics(){
+  let totalMods=0, doneMods=0;subjects.forEach(s=>{totalMods+=s.modules.length;doneMods+=s.modules.filter(m=>m.status===2).length});
+  $('#acadTotalTag').textContent=`${subjects.length} ${subjects.length===1?'subject':'subjects'}`;
+  $('#homeAcadCount').textContent=`${doneMods} / ${totalMods}`;
+  $('#homeAcadBar').style.width=(totalMods?doneMods/totalMods*100:0)+'%';
+  $('#homeAcadList').innerHTML=subjects.length?subjects.slice(0,3).map(s=>{let d=s.modules.filter(m=>m.status===2).length, t=s.modules.length;return `<div class="item"><div class="grow"><strong>${esc(s.name)}</strong><div class="muted">${d}/${t} modules revised · ${s.revisions||0} revisions</div></div></div>`}).join(''):'Add your actual subjects in the Academic dashboard tab.';
+  if(!subjects.length){$('#subjectList').innerHTML='<div class="empty">No subjects added yet. Add your real subjects above to begin tracking modules and revisions.</div>';return}
+  const statusLabels=['Not Started','In Progress','Revised'], statusClasses=['status-not','status-prog','status-done'];
+  $('#subjectList').innerHTML=subjects.map((s,si)=>{
+    let d=s.modules.filter(m=>m.status===2).length, t=s.modules.length, pct=t?Math.round(d/t*100):0;
+    return `<div class="subj-card"><div class="row between"><div><strong>${esc(s.name)}</strong> ${s.code?`<span class="tag">${esc(s.code)}</span>`:''}<div class="muted small">${s.exam?'Exam: '+esc(s.exam)+' · ':''}${pct}% revised · ${s.revisions||0} full revisions</div></div><div class="row"><button type="button" class="small" data-rev-subj="${si}">+1 Revision</button><button type="button" class="small" data-del-subj="${si}">Remove</button></div></div><div class="progress"><span style="width:${pct}%"></span></div>${s.modules.length?s.modules.map((m,mi)=>`<div class="mod-row"><span class="grow small">${esc(m.title)}</span><button type="button" class="status-btn ${statusClasses[m.status]}" data-mod-s="${si}" data-mod-m="${mi}">${statusLabels[m.status]}</button></div>`).join(''):'<div class="muted small" style="padding-top:6px">No modules listed.</div>'}</div>`;
+  }).join('');
+}
+$('#subjectForm').onsubmit=e=>{e.preventDefault();const rawMods=$('#subjModules').value.split('\n').map(x=>x.trim()).filter(Boolean);subjects.push({name:$('#subjName').value.trim(),code:$('#subjCode').value.trim(),exam:$('#subjExam').value,revisions:0,modules:rawMods.map(title=>({title,status:0}))});save('pe4_subjects',subjects);e.target.reset();renderAcademics()};
+$('#taskForm').onsubmit=e=>{e.preventDefault();tasks.push({name:$('#taskName').value.trim(),date:$('#taskDate').value,time:$('#taskTime').value,area:$('#taskArea').value,done:false,created:Date.now(),reminded:false});save('pe2_tasks',tasks);e.target.reset();render()};
+$('#goalForm').onsubmit=e=>{e.preventDefault();const rawMs=$('#goalMilestones').value.split('\n').map(x=>x.trim()).filter(Boolean);goals.push({name:$('#goalName').value.trim(),dept:$('#goalDept').value,why:$('#goalWhy').value.trim(),reward:$('#goalReward').value.trim(),target:$('#goalTarget').value,milestones:rawMs.map(title=>({title,done:false})),done:false});save('pe2_goals',goals);e.target.reset();renderGoals()};
+$('#mindForm').onsubmit=e=>{e.preventDefault();checkins.push({mood:$('#mood').value,focus:$('#focus').value,next:$('#nextStep').value.trim(),ts:Date.now(),date:new Date().toLocaleString()});save('pe2_checkins',checkins);e.target.reset();render()};
+
+document.addEventListener('change',e=>{
+  if(e.target.dataset.task!==undefined){tasks[+e.target.dataset.task].done=e.target.checked;save('pe2_tasks',tasks);render()}
+  if(e.target.dataset.goal!==undefined){goals[+e.target.dataset.goal].done=e.target.checked;save('pe2_goals',goals);renderGoals()}
+  if(e.target.dataset.msG!==undefined){const gi=+e.target.dataset.msG, mi=+e.target.dataset.msM;goals[gi].milestones[mi].done=e.target.checked;save('pe2_goals',goals);renderGoals()}
+});
+
+document.addEventListener('click',e=>{
+  if(e.target.dataset.delCtab!==undefined){
+    e.stopPropagation();
+    const tid=e.target.dataset.delCtab;
+    if(tid==='skills'||tid==='youtube'){
+      if(confirm('Remove this default tracker from view? (You can restore it anytime with "Restore defaults".)')){
+        if(!hiddenCareerTabs.includes(tid)) hiddenCareerTabs.push(tid);
+        save('pe9_hidden_career',hiddenCareerTabs);
+        renderCareer();
+      }
+    }else{
+      const ct=customTrackers.find(x=>x.id===tid);
+      if(confirm(`Remove "${ct?ct.name:'this tracker'}" and its items?`)){
+        customTrackers=customTrackers.filter(x=>x.id!==tid);
+        save('pe9_custom_trackers',customTrackers);
+        renderCareer();
+      }
+    }
+    return;
+  }
+  const ctabBtn=e.target.closest('[data-csub]');
+  if(ctabBtn){activeCareerTab=ctabBtn.dataset.csub;renderCareerTabs();return}
+  if(e.target.dataset.ctStatus!==undefined){
+    const [ci,ii]=e.target.dataset.ctStatus.split(':').map(Number);
+    customTrackers[ci].items[ii].status=((customTrackers[ci].items[ii].status||0)+1)%3;
+    save('pe9_custom_trackers',customTrackers);
+    renderCareer();
+    return;
+  }
+  if(e.target.dataset.delCtitem!==undefined){
+    const [ci,ii]=e.target.dataset.delCtitem.split(':').map(Number);
+    customTrackers[ci].items.splice(ii,1);
+    save('pe9_custom_trackers',customTrackers);
+    renderCareer();
+    return;
+  }
+  if(e.target.dataset.delHabit!==undefined){
+    e.stopPropagation();
+    habits.splice(+e.target.dataset.delHabit,1);
+    save('pe8_habits',habits);
+    renderWellness();
+    return;
+  }
+  if(e.target.dataset.delCq!==undefined){
+    customQuotes.splice(+e.target.dataset.delCq,1);
+    save('pe10_custom_quotes',customQuotes);
+    renderCustomQuotes();
+    return;
+  }
+  if(e.target.dataset.removeTask!==undefined){tasks.splice(+e.target.dataset.removeTask,1);save('pe2_tasks',tasks);render()}
+  if(e.target.dataset.removeGoal!==undefined){goals.splice(+e.target.dataset.removeGoal,1);save('pe2_goals',goals);renderGoals()}
+  if(e.target.dataset.removeFile!==undefined){removeStoredFile(+e.target.dataset.removeFile)}
+  if(e.target.dataset.delSubj!==undefined){subjects.splice(+e.target.dataset.delSubj,1);save('pe4_subjects',subjects);renderAcademics()}
+  if(e.target.dataset.revSubj!==undefined){subjects[+e.target.dataset.revSubj].revisions=(subjects[+e.target.dataset.revSubj].revisions||0)+1;save('pe4_subjects',subjects);renderAcademics()}
+  if(e.target.dataset.delDd!==undefined){daydreams.splice(+e.target.dataset.delDd,1);save('pe5_daydreams',daydreams);renderMindLogs()}
+  if(e.target.dataset.delOt!==undefined){overthoughts.splice(+e.target.dataset.delOt,1);save('pe5_overthinking',overthoughts);renderMindLogs()}
+  if(e.target.dataset.delSpirit!==undefined){spiritLogs.splice(+e.target.dataset.delSpirit,1);save('pe8_spirit',spiritLogs);renderWellness()}
+  if(e.target.dataset.delSk!==undefined){skills.splice(+e.target.dataset.delSk,1);save('pe7_skills',skills);renderCareer()}
+  if(e.target.dataset.skStatus!==undefined){const i=+e.target.dataset.skStatus;skills[i].status=((skills[i].status||0)+1)%3;save('pe7_skills',skills);renderCareer()}
+  if(e.target.dataset.delVid!==undefined){videos.splice(+e.target.dataset.delVid,1);save('pe7_videos',videos);renderCareer()}
+  if(e.target.dataset.vidStatus!==undefined){const i=+e.target.dataset.vidStatus;videos[i].status=((videos[i].status||0)+1)%4;save('pe7_videos',videos);renderCareer()}
+  if(e.target.dataset.modS!==undefined){const s=+e.target.dataset.modS, m=+e.target.dataset.modM;subjects[s].modules[m].status=(subjects[s].modules[m].status+1)%3;save('pe4_subjects',subjects);renderAcademics()}
+  const hBtn=e.target.closest('[data-toggle-habit]');
+  if(hBtn){const i=+hBtn.dataset.toggleHabit, tk=todayKey();habits[i].doneDate=habits[i].doneDate===tk?'':tk;save('pe8_habits',habits);renderWellness()}
+});
+
+$('#exportBackupBtn').onclick=()=>{
+  const backup={app:'ShivaGitham',version:10,exportedAt:new Date().toISOString(),data:{pe2_tasks:tasks,pe2_goals:goals,pe2_checkins:checkins,pe2_filemeta:fileMeta,pe4_subjects:subjects,pe3_chat:chatHistory,pe5_daydreams:daydreams,pe5_overthinking:overthoughts,pe7_skills:skills,pe7_videos:videos,pe9_hidden_career:hiddenCareerTabs,pe9_custom_trackers:customTrackers,pe10_custom_quotes:customQuotes,pe8_habits:habits,pe8_spirit:spiritLogs}};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`shivagitham_backup_${todayKey()}.json`;a.click();URL.revokeObjectURL(a.href);
+  $('#backupStatus').textContent='Backup downloaded successfully (API key and PIN excluded for safety).';
+};
+$('#importBackupInput').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text()), d=parsed.data||parsed;
+    if(d.pe2_tasks){tasks=d.pe2_tasks;save('pe2_tasks',tasks)}
+    if(d.pe2_goals){goals=d.pe2_goals;save('pe2_goals',goals)}
+    if(d.pe2_checkins){checkins=d.pe2_checkins;save('pe2_checkins',checkins)}
+    if(d.pe4_subjects){subjects=d.pe4_subjects;save('pe4_subjects',subjects)}
+    if(d.pe3_chat){chatHistory=d.pe3_chat;save('pe3_chat',chatHistory)}
+    if(d.pe5_daydreams){daydreams=d.pe5_daydreams;save('pe5_daydreams',daydreams)}
+    if(d.pe5_overthinking){overthoughts=d.pe5_overthinking;save('pe5_overthinking',overthoughts)}
+    if(d.pe7_skills){skills=d.pe7_skills;save('pe7_skills',skills)}
+    if(d.pe7_videos){videos=d.pe7_videos;save('pe7_videos',videos)}
+    if(d.pe9_hidden_career){hiddenCareerTabs=d.pe9_hidden_career;save('pe9_hidden_career',hiddenCareerTabs)}
+    if(d.pe9_custom_trackers){customTrackers=d.pe9_custom_trackers;save('pe9_custom_trackers',customTrackers)}
+    if(d.pe10_custom_quotes){customQuotes=d.pe10_custom_quotes;save('pe10_custom_quotes',customQuotes)}
+    if(d.pe8_habits){habits=d.pe8_habits;save('pe8_habits',habits)}
+    if(d.pe8_spirit){spiritLogs=d.pe8_spirit;save('pe8_spirit',spiritLogs)}
+    render();renderChat();renderCustomQuotes();$('#backupStatus').textContent='Backup restored successfully!';
+  }catch(err){$('#backupStatus').textContent='Could not read that backup file. Please select a valid ShivaGitham JSON backup.'}
+  e.target.value='';
+};
+
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('PersonalEvolutionFiles',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function addStoredFile(file){let db=await openDB();await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite');tx.objectStore('files').add({name:file.name,size:file.size,blob:file,lastModified:file.lastModified});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close();fileMeta.push({name:file.name,size:formatBytes(file.size)});save('pe2_filemeta',fileMeta);render()}
+async function removeStoredFile(i){let db=await openDB();let all=await new Promise((res,rej)=>{let r=db.transaction('files').objectStore('files').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});let target=all[i];if(target)await new Promise(res=>{let tx=db.transaction('files','readwrite');tx.objectStore('files').delete(target.id);tx.oncomplete=res});db.close();fileMeta.splice(i,1);save('pe2_filemeta',fileMeta);render()}
+function formatBytes(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+$('#files').onchange=async e=>{for(const f of e.target.files){try{await addStoredFile(f)}catch(err){alert('Could not save '+f.name+'.')}}e.target.value=''};
+
+function renderReport(){
+  let since=Date.now()-7*86400000,week=tasks.filter(t=>t.created>=since),finished=week.filter(t=>t.done).length,entries=checkins.filter(c=>c.ts>=since),ddWeek=daydreams.filter(d=>d.ts>=since).length,otWeek=overthoughts.filter(o=>o.ts>=since).length,spWeek=spiritLogs.filter(s=>s.ts>=since).length;
+  let totalMods=0,doneMods=0;subjects.forEach(s=>{totalMods+=s.modules.length;doneMods+=s.modules.filter(m=>m.status===2).length});
+  let pubVids=videos.filter(v=>v.status===3).length;
+  $('#weeklyReport').innerHTML=`<div class="grid"><div class="card"><div class="muted">TASKS COMPLETED</div><div class="big">${finished} / ${week.length}</div></div><div class="card"><div class="muted">MODULES REVISED</div><div class="big">${doneMods} / ${totalMods}</div></div><div class="card"><div class="muted">SKILLS · VIDEOS</div><div class="big">${skills.length} · ${pubVids}/${videos.length}</div></div><div class="card"><div class="muted">REFLECTIONS (7D)</div><div class="big">${otWeek + entries.length + ddWeek + spWeek}</div></div></div><div class="notice">${week.length?`You completed ${finished} of ${week.length} tasks added this week.`:'No tasks were added in the last seven days.'} You logged ${ddWeek + otWeek + entries.length + spWeek} mind &amp; spiritual reflections this week. This is a snapshot, not a judgment.</div><h3>Gentle next step</h3><p class="muted">Pick one tiny action — a 5-minute study step, one video script line, or a quiet pause to reset.</p>`;
+}
+
+async function checkReminders(){
+  if(!('Notification'in window)||Notification.permission!=='granted')return;
+  let now=new Date();tasks.forEach((t,i)=>{if(!t.done&&t.date&&t.time&&!t.reminded){let at=new Date(t.date+'T'+t.time);if(now>=at&&now-at<60000){new Notification('ShivaGitham reminder',{body:t.name});tasks[i].reminded=true;save('pe2_tasks',tasks)}}});
+}
+if('Notification'in window&&Notification.permission==='default'){
+  let b=document.createElement('button');b.textContent='Enable browser reminders';b.className='btn';b.style.marginTop='10px';
+  b.onclick=async()=>{await Notification.requestPermission();b.remove()};$('#tasks .card').appendChild(b);
+}
+setInterval(checkReminders,15000);
+
+// === AI COMPANION (MASTER BLUEPRINT v1 — ISOLATED) ===
+const aiModeSelect=$('#aiModeSelect'),
+      incognitoToggle=$('#incognitoToggle'),
+      shareToggle=$('#shareContextToggle'),
+      saveHistoryToggle=$('#saveHistoryToggle');
+
+let aiMode=localStorage.getItem('pe10_ai_mode')||'offline';
+let convState={topic:null,intent:null,step:0,lastQuestion:null};
+let incognitoMessages=[];
+
+aiModeSelect.value=aiMode;
+$('#apiKeyInput').value=localStorage.getItem('pe3_gemini_key')||'';
+$('#modelSelect').value=localStorage.getItem('pe3_gemini_model')||'gemini-helium';
+shareToggle.checked=localStorage.getItem('pe3_share_context')==='true';
+saveHistoryToggle.checked=localStorage.getItem('pe10_save_history')!=='false';
+
+function updateAiUi(){
+  aiMode=aiModeSelect.value;
+  $('#localMlInfo').style.display=aiMode==='local_ml'?'block':'none';
+  $('#apiSettingsGroup').style.display=aiMode==='api'?'block':'none';
+  const mp=$('#modePill');
+  if(aiMode==='offline'){mp.textContent='🛡 Mode A: Private Offline';mp.className='privacy-pill'}
+  else if(aiMode==='local_ml'){mp.textContent='💻 Mode B: Fallback to Offline';mp.className='privacy-pill'}
+  else{mp.textContent='🌐 Mode C: External API';mp.className='privacy-pill warn'}
+  $('#incognitoPill').style.display=incognitoToggle.checked?'inline-flex':'none';
+}
+aiModeSelect.onchange=updateAiUi;
+incognitoToggle.onchange=()=>{updateAiUi();renderChat()};
+updateAiUi();
+
+function renderCustomQuotes(){
+  $('#customQuotesList').innerHTML=customQuotes.length?customQuotes.map((cq,i)=>`<div class="row between small" style="padding:4px 0;border-top:1px dashed var(--line)"><span>“${esc(cq.text)}” <span class="muted">— ${esc(cq.source)}</span></span><button type="button" class="small" data-del-cq="${i}">×</button></div>`).join(''):'';
+}
+renderCustomQuotes();
+$('#addCustomQuoteBtn').onclick=()=>{
+  const text=$('#customQuoteInput').value.trim();
+  const source=$('#customQuoteSource').value.trim()||'My Note';
+  if(!text)return;
+  customQuotes.push({text,source});
+  save('pe10_custom_quotes',customQuotes);
+  $('#customQuoteInput').value='';$('#customQuoteSource').value='';
+  renderCustomQuotes();
+};
+
+$('#toggleAiSettings').onclick=()=>$('#aiSettingsBox').classList.toggle('open');
+$('#saveAiSettings').onclick=()=>{
+  localStorage.setItem('pe10_ai_mode',aiModeSelect.value);
+  localStorage.setItem('pe3_gemini_key',$('#apiKeyInput').value.trim());
+  localStorage.setItem('pe3_gemini_model',$('#modelSelect').value);
+  localStorage.setItem('pe3_share_context',shareToggle.checked);
+  localStorage.setItem('pe10_save_history',saveHistoryToggle.checked);
+  updateAiUi();
+  $('#aiSettingsBox').classList.remove('open');
+  addSystemNote('Privacy & AI settings saved locally.');
+};
+$('#clearApiKeyBtn').onclick=()=>{
+  localStorage.removeItem('pe3_gemini_key');
+  $('#apiKeyInput').value='';
+  addSystemNote('API key cleared from this browser.');
+};
+$('#freshChatBtn').onclick=()=>{
+  convState={topic:null,intent:null,step:0,lastQuestion:null};
+  if(incognitoToggle.checked) incognitoMessages=[];
+  else addSystemNote('Started a fresh topic context.');
+  renderChat();
+};
+$('#clearChatBtn').onclick=()=>{
+  chatHistory=[];incognitoMessages=[];save('pe3_chat',chatHistory);renderChat();
+};
+document.querySelectorAll('#moodChips .chip').forEach(chip=>chip.onclick=()=>{
+  document.querySelectorAll('#moodChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');aiMood=chip.dataset.mood;
+});
+document.querySelectorAll('.quick-btn[data-prompt]').forEach(btn=>btn.onclick=()=>{
+  $('#chatInput').value=btn.dataset.prompt;$('#chatInput').focus();
+});
+
+function scrollChatBottom(){const w=$('#chatWindow');w.scrollTop=w.scrollHeight}
+function addSystemNote(text){const div=document.createElement('div');div.className='msg system';div.textContent=text;$('#chatWindow').appendChild(div);scrollChatBottom()}
+function getActiveMessages(){return incognitoToggle.checked?incognitoMessages:chatHistory}
+function renderChat(){
+  const w=$('#chatWindow'), list=getActiveMessages();
+  if(!list.length){
+    w.innerHTML=`<div class="msg system"><strong>Mode A — Private Offline Mentor</strong> is active.<br>Zero external network calls. Includes Bhagavad Gita, Lord Shiva Wisdom (<em>Vijnana Bhairava Tantra</em>), and practical student psychology modules.</div>`;
+    return;
+  }
+  w.innerHTML=list.map(m=>`<div class="msg ${m.role==='user'?'user':(m.safety?'safety':'ai')}"><div class="msg-meta">${m.role==='user'?'You · '+esc(m.mood||''):(m.safety?'Safety Support':'Offline Mentor')}</div>${esc(m.text)}</div>`).join('');
+  scrollChatBottom();
+}
+
+// Local Knowledge Base (Original summaries & exercises)
+const kb={
+  procrastination:{
+    phrases:['procrastinat','delay','avoiding','cannot start','cant start','no motivation','waste time','putting off','lazy','syllabus'],
+    validation:'I understand that starting feels heavy right now — task avoidance is usually about overwhelm or perfectionism, not laziness.',
+    insight:'Bhagavad Gita-inspired insight: Focus only on the immediate action, not the weight of the entire outcome. (Ref: The Now Habit · Atomic Habits)',
+    action:'Shrink the task to 5 minutes. Open just one page or solve one tiny step, and stop if you want after 5 minutes.',
+    question:'What is one tiny 5-minute piece you could start right now?'
+  },
+  daydreaming:{
+    phrases:['daydream','drifting','zoning out','lost in thought','imagination','distracted','wandering mind'],
+    validation:'Drifting into imagination happens to almost every student, especially when tired or stressed. It is not automatically a disorder.',
+    insight:'Shiva Wisdom (Vijnana Bhairava Tantra): Gently anchor attention to the present moment using the brief pause at the end of each breath.',
+    action:'Place your feet flat on the floor, name 3 things you can see around you, and take one slow exhale.',
+    question:'What were you doing or feeling right before your mind drifted?'
+  },
+  anxiety:{
+    phrases:['anxious','anxiety','nervous','scared','exam stress','worried','panic','fear of failing','tense','heart racing'],
+    validation:'It makes complete sense to feel nervous when something matters to you. You do not need to force the anxiety to vanish immediately.',
+    insight:'Bhagavad Gita-inspired balance: Meet uncertainty one step at a time. (Ref: The Anxiety and Phobia Workbook · The Happiness Trap)',
+    action:'Try 4-4-6 breathing twice: inhale for 4 seconds, pause gently for 4, and exhale slowly for 6.',
+    question:'What is one small preparation step that would make today feel 10% calmer?'
+  },
+  overthinking:{
+    phrases:['overthink','racing thoughts','cant stop thinking','what if','imagining the worst','assuming','ruminat','blaming myself','disagreement'],
+    validation:'Looping thoughts are exhausting, especially when you care deeply about doing the right thing.',
+    insight:'Mindfulness & ACT principle: Notice a thought as a passing event rather than an absolute fact. (Ref: The Mindful Way Through Depression · The Happiness Trap)',
+    action:'Write down one observable fact about this situation and one assumption your mind is adding.',
+    question:'Which part of this situation is actually inside your control right now?'
+  },
+  loneliness:{
+    phrases:['alone','lonely','isolated','leave me','no friends','left out','abandoned','nobody understands'],
+    validation:'Feeling lonely or worried about being left alone can hurt deeply. You deserve healthy, caring human connection.',
+    insight:'Self-compassion principle: Treat yourself with the kindness you would offer a close friend. (Ref: The Mindful Self-Compassion Workbook)',
+    action:'Reach out with one simple message to a trusted friend, classmate, or family member today — or take a gentle walk outside.',
+    question:'Is there one small, enjoyable activity or person you could connect with this week?'
+  },
+  boundaries:{
+    phrases:['say no','saying no','boundaries','guilty refusing','agree even when','favors','people pleasing','cant refuse'],
+    validation:'Saying no can feel uncomfortable at first, especially if you worry about disappointing people.',
+    insight:'Healthy boundaries protect your energy and honesty. (Ref: Set Boundaries, Find Peace)',
+    action:'Practice a polite, brief script without over-explaining: “Thank you for asking, but I won’t be able to take that on right now.”',
+    question:'Where did you recently say yes when you really needed to say no?'
+  },
+  confidence:{
+    phrases:['confidence','self doubt','not good enough','failure','imposter','afraid to try','give up','scared to speak'],
+    validation:'Self-doubt often shows up right before you grow into something new.',
+    insight:'Growth mindset principle: Struggling means you are learning, not lacking ability. (Ref: Mindset)',
+    action:'List two real challenges you have already handled this year to remind yourself of your capability.',
+    question:'What is one manageable, low-pressure step you could take today?'
+  },
+  career:{
+    phrases:['career','future','after college','which skill','confused about','roadmap','internship','youtube','job','wrong career'],
+    validation:'Feeling uncertain about your career is completely normal — you do not have to lock in your whole life today.',
+    insight:'Life design principle: Test small, low-risk curiosity experiments instead of chasing one “perfect” answer. (Ref: Designing Your Life · So Good They Can’t Ignore You · What Color Is Your Parachute?)',
+    action:'Pick one skill or small project idea you are curious about and spend 20 minutes exploring it this week.',
+    question:'Which subjects, hobbies, or skills make time pass quickly for you?'
+  }
+};
+
+function checkSafety(text){
+  const t=text.toLowerCase();
+  const crisis=['suicide','suicidal','kill myself','end my life','self harm','self-harm','hurt myself','want to die','no reason to live','abuse','immediate danger','not safe'];
+  return crisis.some(w=>t.includes(w));
+}
+
+function detectIntent(raw){
+  const t=raw.toLowerCase().replace(/[^a-z0-9\s']/g,' ');
+  const negated=/\b(not|no longer|don't feel|dont feel)\s+(anxious|worried|lonely|scared)\b/.test(t);
+  let best=null, bestScore=0;
+  for(const [intent,data] of Object.entries(kb)){
+    let score=0;
+    data.phrases.forEach(p=>{if(t.includes(p)) score+=p.includes(' ')?3:2});
+    if(score>bestScore){bestScore=score;best=intent}
+  }
+  if(negated && bestScore<=2) return {intent:null,conf:'low'};
+  if(bestScore>=3) return {intent:best,conf:'high'};
+  if(bestScore>=2) return {intent:best,conf:'medium'};
+  return {intent:null,conf:'low'};
+}
+
+function getLocalContextHint(){
+  if(!shareToggle.checked || incognitoToggle.checked) return '';
+  const openTasks=tasks.filter(t=>!t.done);
+  if(openTasks.length) return `\n\nFrom your local Tasks: "${openTasks[0].name}" (${openTasks[0].area}) is waiting whenever you're ready for a 5-minute step.`;
+  return '';
+}
+
+function generateOfflineReply(userText){
+  if(checkSafety(userText)){
+    return {
+      safety:true,
+      text:`I'm really glad you spoke up. You do not have to carry this alone right now.\n\nIf you are in immediate danger or feeling unable to stay safe, please reach out right now to a trusted person (family member, friend, or teacher) or call:\n• Tele-MANAS (India, 24×7 free mental health support): 14416\n• Emergency Services (India): 112\n\nI am an offline app tool, not a crisis professional — reaching out to a real person is the safest next step.`
+    };
+  }
+  const det=detectIntent(userText);
+  let intent=det.intent || (convState.topic && userText.length<40 ? convState.topic : null);
+  const customPick=customQuotes.length?customQuotes[Math.floor(Math.random()*customQuotes.length)]:null;
+
+  if(det.conf==='low' && !intent){
+    return {
+      safety:false,
+      text:`I want to understand you accurately before suggesting anything. Are you feeling mostly stuck with procrastination, anxious/overthinking, lonely, dealing with boundaries, or confused about your career — or something else?`
+    };
+  }
+  const entry=kb[intent]||kb.overthinking;
+  convState={topic:intent,intent,step:convState.step+1,lastQuestion:entry.question};
+  let quoteLine=customPick?`\n\nFrom your saved notes: “${customPick.text}” — ${customPick.source}`:'';
+  return {
+    safety:false,
+    text:`${entry.validation}\n\n${entry.insight}\n\nNext small step: ${entry.action}${getLocalContextHint()}${quoteLine}\n\n${entry.question}`
+  };
+}
+
+$('#reset60Btn').onclick=()=>{
+  const reply=`✦ 60-Second Reset (Shiva Wisdom + Bhagavad Gita)\n\n1. Pause (Vijnana Bhairava Tantra): Take 3 slow breaths. Notice the brief, quiet stillness right after you exhale.\n2. Shift (Bhagavad Gita): Let go of the final outcome for the next 5 minutes. Choose just ONE tiny action you can begin right now.${getLocalContextHint()}`;
+  const list=getActiveMessages();
+  list.push({role:'model',text:reply,ts:Date.now()});
+  if(!incognitoToggle.checked && saveHistoryToggle.checked) save('pe3_chat',chatHistory);
+  renderChat();
+};
+
+$('#chatForm').onsubmit=async e=>{
+  e.preventDefault();
+  const input=$('#chatInput'), text=input.value.trim();if(!text)return;
+  const list=getActiveMessages();
+  list.push({role:'user',text,mood:aiMood,ts:Date.now()});
+  input.value='';
+  if(!incognitoToggle.checked && saveHistoryToggle.checked) save('pe3_chat',chatHistory);
+  renderChat();
+
+  // Safety check ALWAYS runs first locally
+  if(checkSafety(text)){
+    const sr=generateOfflineReply(text);
+    list.push({role:'model',text:sr.text,safety:true,ts:Date.now()});
+    if(!incognitoToggle.checked && saveHistoryToggle.checked) save('pe3_chat',chatHistory);
+    renderChat();return;
+  }
+
+  // Mode A (Default) or Mode B fallback: 100% offline, zero network calls
+  if(aiMode!=='api'){
+    const out=generateOfflineReply(text);
+    list.push({role:'model',text:out.text,safety:out.safety,ts:Date.now()});
+    if(!incognitoToggle.checked && saveHistoryToggle.checked) save('pe3_chat',chatHistory);
+    renderChat();return;
+  }
+
+  // Mode C: Explicit External API
+  const apiKey=localStorage.getItem('pe3_gemini_key')||'';
+  if(!apiKey){
+    const out=generateOfflineReply(text);
+    list.push({role:'model',text:'(No API key set — answered offline in Mode A)\n\n'+out.text,ts:Date.now()});
+    if(!incognitoToggle.checked && saveHistoryToggle.checked) save('pe3_chat',chatHistory);
+    renderChat();return;
+  }
+  const model=localStorage.getItem('pe3_gemini_model')||'gemini-helium';
+  const btn=$('#sendChatBtn');btn.disabled=true;btn.textContent='...';
+  try{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{role:'user',parts:[{text:`Mood: ${aiMood}. ${text}`}]}]})
+    });
+    const data=await res.json();
+    const reply=res.ok?(data?.candidates?.[0]?.content?.parts?.[0]?.text||'I heard you.'):'API error — falling back to offline Mode A.\n\n'+generateOfflineReply(text).text;
+    list.push({role:'model',text:reply,ts:Date.now()});
+  }catch(err){
+    list.push({role:'model',text:'(Offline / unreachable — answered in Mode A)\n\n'+generateOfflineReply(text).text,ts:Date.now()});
+  }finally{
+    if(!incognitoToggle.checked && saveHistoryToggle.checked) save('pe3_chat',chatHistory);
+    renderChat();btn.disabled=false;btn.textContent='Send';
+  }
+};
+
+render();renderChat();
+</script>
+</body>
+</html>
